@@ -302,6 +302,22 @@ ul { list-style:none; }
   .spec-full-grid { grid-template-columns:1fr; }
 }
 
+/* ═══ PDF VIEWER ═══ */
+.pdf-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(10,21,32,0.82); }
+.pdf-modal.open { display:flex; flex-direction:column; }
+.pdf-bar { background:var(--navy-dark); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 16px; border-bottom:2px solid var(--gold); }
+.pdf-bar-title { flex:1; font-family:'Playfair Display',serif; font-size:13.5px; font-weight:600; line-height:1.35; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.pdf-bar a, .pdf-bar button { background:var(--gold); color:#fff; border:none; padding:7px 14px; border-radius:2px; font-size:11.5px; font-weight:600; cursor:pointer; white-space:nowrap; font-family:'Inter',sans-serif; }
+.pdf-bar a:hover, .pdf-bar button:hover { background:var(--gold-dark); color:#fff; }
+.pdf-bar .pdf-close { background:transparent; border:1px solid rgba(255,255,255,0.4); font-size:15px; padding:5px 11px; }
+.pdf-frame-wrap { flex:1; background:#e9edf1; }
+.pdf-frame-wrap iframe { width:100%; height:100%; border:0; background:#fff; }
+.pdf-toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy-dark); color:#fff; padding:10px 20px; border-radius:3px; font-size:12.5px; z-index:10000; display:none; border-left:3px solid var(--gold); }
+.art-card[data-pdf] .art-title { cursor:pointer; }
+.art-btn.pdf-live { background:var(--navy); color:#fff; border-color:var(--navy); }
+.art-btn.pdf-live:hover { background:var(--gold); border-color:var(--gold); }
+@media (max-width:600px) { .pdf-bar { flex-wrap:wrap; } .pdf-bar-title { flex-basis:100%; } }
+
 /* SPA routing */
 .page { display: none; }
 .page.active { display: block; }
@@ -411,8 +427,20 @@ ul { list-style:none; }
       <a onclick="nav('issue')" style="cursor:pointer" class="view-all">View all →</a>
     </div>
 
-    <article class="art-card">
+    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf">
       <div class="art-num">01</div>
+      <div class="art-body">
+        <div class="art-type">Original Research &middot; Retrospective Cohort Study</div>
+        <div class="art-title">Anatomical and Functional Outcomes of Scleral Buckling with Cryotherapy in Rhegmatogenous Retinal Detachment Associated with Giant Retinal Dialysis: A Retrospective Cohort Study</div>
+        <div class="art-authors">Khanna D, Singh A, Nagda S &nbsp;&middot;&nbsp; Department of Ophthalmology, Pacific Institute of Medical Sciences (PIMS), Udaipur, Rajasthan</div>
+        <div class="art-abstract">Purpose: To evaluate anatomical and functional outcomes of scleral buckling (SB) with cryotherapy in rhegmatogenous retinal detachment associated with giant retinal dialysis (&ge;3 clock hours). Results: Fourteen eyes of 14 patients were analysed (mean age 26.8 years). Anatomical reattachment was achieved in 11 of 14 eyes (79%) and functional success (BCVA &ge;6/18) in 7 of 14 eyes (50%). Conclusion: SB with cryotherapy is an effective, lens-sparing option for RRD associated with GRD, avoiding vitrectomy-related morbidity in most eyes.</div>
+        <div class="art-meta"><span class="badge-spec">Ophthalmology</span><span class="badge-oa">Open Access</span></div>
+        <div class="art-actions"><a href="#" class="art-btn">Abstract</a><a href="#" class="art-btn">Full Text</a><a href="#" class="art-btn">PDF</a><a href="#" class="art-btn">Cite</a></div>
+      </div>
+    </article>
+
+    <article class="art-card">
+      <div class="art-num">02</div>
       <div class="art-body">
         <div class="art-type">Systematic Review &amp; Meta-Analysis</div>
         <div class="art-title">Biochemical and nutritional parameters as predictors of weaning failure in mechanically ventilated patients: a systematic review and meta-analysis</div>
@@ -434,7 +462,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">02</div>
+      <div class="art-num">03</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Comparative analysis of homatropine versus tropicamide on anterior segment parameters in a tertiary ophthalmology centre: a prospective randomised study</div>
@@ -456,7 +484,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">03</div>
+      <div class="art-num">04</div>
       <div class="art-body">
         <div class="art-type">Narrative Review</div>
         <div class="art-title">COPD phenotypes and comorbidity burden: implications for stratified clinical management in the Indian subcontinent</div>
@@ -478,7 +506,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">04</div>
+      <div class="art-num">05</div>
       <div class="art-body">
         <div class="art-type">Case Report</div>
         <div class="art-title">Mayer-Rokitansky-Küster-Hauser syndrome presenting as a rare triad with cervical vertebral anomaly and renal agenesis: a case report</div>
@@ -500,7 +528,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">05</div>
+      <div class="art-num">06</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Morphometric analysis of lumbar vertebrae in cadaveric specimens: implications for spinal instrumentation in the North Indian population</div>
@@ -522,7 +550,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">06</div>
+      <div class="art-num">07</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Vocal cord palsy following thyroid surgery: incidence, risk factors, and functional recovery — a prospective observational study</div>
@@ -660,7 +688,7 @@ ul { list-style:none; }
   <div class="container">
     <div class="breadcrumb"><a onclick="nav('home')" style="cursor:pointer">Home</a> / <span>Current Issue</span></div>
     <h1>Current Issue — Volume 1, Issue 1</h1>
-    <p>June 2026 &nbsp;·&nbsp; Inaugural Issue &nbsp;·&nbsp; 12 Articles &nbsp;·&nbsp; Open Access</p>
+    <p>June 2026 &nbsp;·&nbsp; Inaugural Issue &nbsp;·&nbsp; 13 Articles &nbsp;·&nbsp; Open Access</p>
   </div>
 </div>
 
@@ -684,8 +712,20 @@ ul { list-style:none; }
 
     <h2 style="margin-top:24px">Original Research</h2>
 
-    <article class="art-card">
+    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf">
       <div class="art-num">01</div>
+      <div class="art-body">
+        <div class="art-type">Original Research &middot; Retrospective Cohort Study</div>
+        <div class="art-title">Anatomical and Functional Outcomes of Scleral Buckling with Cryotherapy in Rhegmatogenous Retinal Detachment Associated with Giant Retinal Dialysis: A Retrospective Cohort Study</div>
+        <div class="art-authors">Khanna D, Singh A, Nagda S &nbsp;&middot;&nbsp; Department of Ophthalmology, Pacific Institute of Medical Sciences (PIMS), Udaipur, Rajasthan</div>
+        <div class="art-abstract">Purpose: To evaluate anatomical and functional outcomes of scleral buckling (SB) with cryotherapy in rhegmatogenous retinal detachment associated with giant retinal dialysis (&ge;3 clock hours). Results: Fourteen eyes of 14 patients were analysed (mean age 26.8 years). Anatomical reattachment was achieved in 11 of 14 eyes (79%) and functional success (BCVA &ge;6/18) in 7 of 14 eyes (50%). Conclusion: SB with cryotherapy is an effective, lens-sparing option for RRD associated with GRD, avoiding vitrectomy-related morbidity in most eyes.</div>
+        <div class="art-meta"><span class="badge-spec">Ophthalmology</span><span class="badge-oa">Open Access</span></div>
+        <div class="art-actions"><a href="#" class="art-btn">Abstract</a><a href="#" class="art-btn">Full Text</a><a href="#" class="art-btn">PDF</a><a href="#" class="art-btn">Cite</a></div>
+      </div>
+    </article>
+
+    <article class="art-card">
+      <div class="art-num">02</div>
       <div class="art-body">
         <div class="art-type">Systematic Review &amp; Meta-Analysis</div>
         <div class="art-title">Biochemical and nutritional parameters as predictors of weaning failure in mechanically ventilated patients: a systematic review and meta-analysis</div>
@@ -697,7 +737,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">02</div>
+      <div class="art-num">03</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Comparative analysis of homatropine 2% versus tropicamide 1% on anterior segment parameters: a prospective randomised study</div>
@@ -709,7 +749,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">03</div>
+      <div class="art-num">04</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Morphometric analysis of lumbar vertebrae in cadaveric specimens: implications for spinal instrumentation in the North Indian population</div>
@@ -720,7 +760,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">04</div>
+      <div class="art-num">05</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Vocal cord palsy following thyroid surgery: incidence, risk factors, and functional recovery — a prospective observational study</div>
@@ -731,7 +771,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">05</div>
+      <div class="art-num">06</div>
       <div class="art-body">
         <div class="art-type">Original Research</div>
         <div class="art-title">Bruckner test as a screening tool for amblyogenic factors in children aged 6 months to 6 years: a diagnostic validity study</div>
@@ -744,7 +784,7 @@ ul { list-style:none; }
     <h2 style="margin-top:24px">Reviews</h2>
 
     <article class="art-card">
-      <div class="art-num">06</div>
+      <div class="art-num">07</div>
       <div class="art-body">
         <div class="art-type">Narrative Review</div>
         <div class="art-title">COPD phenotypes and comorbidity burden: implications for stratified clinical management in the Indian subcontinent</div>
@@ -755,7 +795,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">07</div>
+      <div class="art-num">08</div>
       <div class="art-body">
         <div class="art-type">Narrative Review</div>
         <div class="art-title">Allergic rhinitis and obstructive sleep apnoea: exploring the nasobronchial link and management implications</div>
@@ -768,7 +808,7 @@ ul { list-style:none; }
     <h2 style="margin-top:24px">Case Reports</h2>
 
     <article class="art-card">
-      <div class="art-num">08</div>
+      <div class="art-num">09</div>
       <div class="art-body">
         <div class="art-type">Case Report</div>
         <div class="art-title">Mayer-Rokitansky-Küster-Hauser syndrome presenting as a rare triad with cervical vertebral anomaly and renal agenesis</div>
@@ -779,7 +819,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">09</div>
+      <div class="art-num">10</div>
       <div class="art-body">
         <div class="art-type">Case Report</div>
         <div class="art-title">Prolapsing cervical fibroid polyp presenting as complete procidentia: a diagnostic and management challenge</div>
@@ -790,7 +830,7 @@ ul { list-style:none; }
     </article>
 
     <article class="art-card">
-      <div class="art-num">10</div>
+      <div class="art-num">11</div>
       <div class="art-body">
         <div class="art-type">Case Report</div>
         <div class="art-title">Neuroimaging patterns in childhood acute encephalitis syndrome: an MRI-based descriptive study at a tertiary paediatric centre</div>
@@ -2068,7 +2108,7 @@ ul { list-style:none; }
       <div>
         <div class="footer-brand">International Journal of Clinical and Applied Medical Sciences</div>
         <p class="footer-desc">A peer-reviewed, open-access medical journal published quarterly by Global Research Works, Delhi, India. Dedicated to advancing evidence-based clinical practice across all medical specialties. No article processing charges. Free to read, free to publish.</p>
-        <div class="footer-issn">ISSN (Online): 2582-8940 &nbsp;|&nbsp; ISSN (Print): 2582-8940 |&nbsp;NMC Verified</div>
+        <div class="footer-issn">ISSN (Online): 2582-8940 &nbsp;|&nbsp; ISSN (Print): 2582-8940 |&nbsp; NMC Verified</div>
       </div>
       <div class="footer-col">
         <h4>Journal</h4>
@@ -2103,6 +2143,18 @@ ul { list-style:none; }
     </div>
   </div>
 </footer>
+
+<!-- PDF VIEWER -->
+<div id="pdfModal" class="pdf-modal" role="dialog" aria-modal="true" aria-label="Paper viewer">
+  <div class="pdf-bar">
+    <div class="pdf-bar-title" id="pdfTitle"></div>
+    <a id="pdfNewTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+    <a id="pdfDownload" href="#" download>Download PDF ↓</a>
+    <button class="pdf-close" onclick="closePDF()" aria-label="Close">✕</button>
+  </div>
+  <div class="pdf-frame-wrap"><iframe id="pdfFrame" title="Paper PDF" src="about:blank"></iframe></div>
+</div>
+<div id="pdfToast" class="pdf-toast"></div>
 
 <script>
 const ALL_PAGES = ['home','issue','archive','specialties','authors','board','about','submit','contact','login','register'];
@@ -2154,6 +2206,49 @@ function handleContact(e) {
     if (btn) btn.style.display = 'none';
   }
 }
+// ═══ PDF VIEWER ═══
+// To publish a paper: put the PDF in /papers and add data-pdf="papers/your-file.pdf"
+// to that paper's <article class="art-card"> tag. PDF / Full Text buttons then open it.
+function openPDF(url, title) {
+  document.getElementById('pdfTitle').textContent = title || 'Paper';
+  document.getElementById('pdfFrame').src = url + '#view=FitH&toolbar=1';
+  document.getElementById('pdfNewTab').href = url;
+  const d = document.getElementById('pdfDownload');
+  d.href = url; d.setAttribute('download', url.split('/').pop());
+  document.getElementById('pdfModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePDF() {
+  document.getElementById('pdfModal').classList.remove('open');
+  document.getElementById('pdfFrame').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+function pdfToast(msg) {
+  const t = document.getElementById('pdfToast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2600);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePDF(); });
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.art-card[data-pdf] .art-btn').forEach(b => {
+    const t = b.textContent.trim();
+    if (t === 'PDF' || t === 'Full Text') b.classList.add('pdf-live');
+  });
+});
+document.addEventListener('click', function(e) {
+  const card = e.target.closest('.art-card');
+  if (!card) return;
+  const btn = e.target.closest('.art-btn');
+  const isTitle = e.target.closest('.art-title');
+  const label = btn ? btn.textContent.trim() : '';
+  if (!(isTitle || label === 'PDF' || label === 'Full Text')) return;
+  e.preventDefault();
+  const url = card.getAttribute('data-pdf');
+  const title = (card.querySelector('.art-title') || {}).textContent;
+  if (url) openPDF(url, title);
+  else if (btn) pdfToast('Full text PDF for this article will be available soon.');
+});
+document.getElementById('pdfModal').addEventListener('click', e => { if (e.target.id === 'pdfModal') closePDF(); });
 </script>
 </body>
 </html>
