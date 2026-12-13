@@ -427,7 +427,7 @@ ul { list-style:none; }
       <a onclick="nav('issue')" style="cursor:pointer" class="view-all">View all →</a>
     </div>
 
-    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf">
+    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf" data-slug="khanna-grd">
       <div class="art-num">01</div>
       <div class="art-body">
         <div class="art-type">Original Research &middot; Retrospective Cohort Study</div>
@@ -712,7 +712,7 @@ ul { list-style:none; }
 
     <h2 style="margin-top:24px">Original Research</h2>
 
-    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf">
+    <article class="art-card" data-pdf="papers/GRD_Khanna_IJCAMS.pdf" data-slug="khanna-grd">
       <div class="art-num">01</div>
       <div class="art-body">
         <div class="art-type">Original Research &middot; Retrospective Cohort Study</div>
@@ -2150,6 +2150,7 @@ ul { list-style:none; }
     <div class="pdf-bar-title" id="pdfTitle"></div>
     <a id="pdfNewTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
     <a id="pdfDownload" href="#" download>Download PDF ↓</a>
+    <button id="pdfShare" onclick="copyPaperLink()">Copy link</button>
     <button class="pdf-close" onclick="closePDF()" aria-label="Close">✕</button>
   </div>
   <div class="pdf-frame-wrap"><iframe id="pdfFrame" title="Paper PDF" src="about:blank"></iframe></div>
@@ -2160,6 +2161,16 @@ ul { list-style:none; }
 const ALL_PAGES = ['home','issue','archive','specialties','authors','board','about','submit','contact','login','register'];
 
 function nav(page) {
+  if (page.indexOf('paper/') === 0) {
+    const slug = page.slice(6);
+    nav('home');
+    const card = document.querySelector('.art-card[data-slug="' + slug + '"]');
+    if (card) {
+      history.replaceState(null, '', '#paper/' + slug);
+      openPDF(card.getAttribute('data-pdf'), card.querySelector('.art-title').textContent, slug);
+    }
+    return;
+  }
   ALL_PAGES.forEach(p => {
     const el = document.getElementById('page-' + p);
     if (el) el.classList.remove('active');
@@ -2209,7 +2220,8 @@ function handleContact(e) {
 // ═══ PDF VIEWER ═══
 // To publish a paper: put the PDF in /papers and add data-pdf="papers/your-file.pdf"
 // to that paper's <article class="art-card"> tag. PDF / Full Text buttons then open it.
-function openPDF(url, title) {
+function openPDF(url, title, slug) {
+  window._pdfSlug = slug || null;
   document.getElementById('pdfTitle').textContent = title || 'Paper';
   document.getElementById('pdfFrame').src = url + '#view=FitH&toolbar=1';
   document.getElementById('pdfNewTab').href = url;
@@ -2220,8 +2232,16 @@ function openPDF(url, title) {
 }
 function closePDF() {
   document.getElementById('pdfModal').classList.remove('open');
+  if (location.hash.indexOf('#paper/') === 0) history.replaceState(null, '', '#home');
   document.getElementById('pdfFrame').src = 'about:blank';
   document.body.style.overflow = '';
+}
+function copyPaperLink() {
+  const link = window._pdfSlug ? location.origin + location.pathname + '#paper/' + window._pdfSlug
+    : new URL(document.getElementById('pdfNewTab').getAttribute('href'), location.href).href;
+  const done = () => pdfToast('Link copied: ' + link);
+  if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, () => prompt('Copy this link', link));
+  else prompt('Copy this link', link);
 }
 function pdfToast(msg) {
   const t = document.getElementById('pdfToast');
@@ -2245,7 +2265,7 @@ document.addEventListener('click', function(e) {
   e.preventDefault();
   const url = card.getAttribute('data-pdf');
   const title = (card.querySelector('.art-title') || {}).textContent;
-  if (url) openPDF(url, title);
+  if (url) { const sl = card.getAttribute('data-slug'); if (sl) history.replaceState(null, '', '#paper/' + sl); openPDF(url, title, sl); }
   else if (btn) pdfToast('Full text PDF for this article will be available soon.');
 });
 document.getElementById('pdfModal').addEventListener('click', e => { if (e.target.id === 'pdfModal') closePDF(); });
